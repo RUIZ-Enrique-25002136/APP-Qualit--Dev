@@ -1,10 +1,10 @@
-Le '''Singleton''' est un patron de conception, garantissant une instance unique d'une classe dans toute l'application. Il fournit une variable globale de cette instance.
+Le **Singleton** est un patron de conception, garantissant une instance unique d'une classe dans toute l'application. Il fournit une variable globale de cette instance.
 
-== Structure de base ==
+## Structure de base
 
 Pour un exemple plus parlant de celui-ci, voici un programme Java l'implémentant :
 
-<syntaxhighlight lang="java">
+```java
 public class Database {
     private static Database instance;
 
@@ -18,21 +18,21 @@ public class Database {
         return instance;
     }
 }
-</syntaxhighlight>
+```
 
 Ceci est la structure de base du Singleton en Java.
 
-=== Problème du multi-threading ===
+### Problème du multi-threading
 
 Le problème de cette approche est que si, dans deux threads, deux appels sont effectués simultanément, deux objets sont créés (à cause de la vérification nulle non protégée) alors qu'ils sont appelés au même moment.
 
 On va voir d'autres implémentations, afin de pouvoir s'adapter au multi-threading.
 
-== Autres implémentations possibles ==
+## Autres implémentations possibles
 
-=== Initialisation anticipée ===
+### Initialisation anticipée
 
-<syntaxhighlight lang="java">
+```java
 public class Database {
     private static final Database instance = new Database();
 
@@ -42,17 +42,17 @@ public class Database {
         return instance;
     }
 }
-</syntaxhighlight>
+```
 
 Les deux avantages de ce code sont sa simplicité et le fait qu'il est thread-safe (il fonctionne avec les threads). Cependant, lors du chargement de la classe, celle-ci crée une instance même si elle n'est pas utilisée, ce qui peut être lourd si la création de l'objet demande de la lecture, une connexion, etc.
 
-=== Initialisation paresseuse ===
+### Initialisation paresseuse
 
 C'est la structure que l'on a pu voir dans la définition du Singleton.
 
-=== Méthode synchronisée ===
+### Méthode synchronisée
 
-<syntaxhighlight lang="java">
+```java
 public class Database {
     private static Database instance;
 
@@ -65,15 +65,15 @@ public class Database {
         return instance;
     }
 }
-</syntaxhighlight>
+```
 
-<code>synchronized</code> permet que, si deux threads agissent en même temps, celui-ci soit mis à jour pour les deux (on élimine le problème d'instanciation nulle, et la mise à jour de <code>Database</code> faite par exemple par le thread 1 est désormais visible pour le thread 2).
+`synchronized` permet que, si deux threads agissent en même temps, celui-ci soit mis à jour pour les deux (on élimine le problème d'instanciation nulle, et la mise à jour de `Database` faite par exemple par le thread 1 est désormais visible pour le thread 2).
 
 Donc thread-safe, mais très coûteux : on recharge l'instance à chaque appel, pour chaque thread.
 
-=== Double-checked locking ===
+### Double-checked locking
 
-<syntaxhighlight lang="java">
+```java
 public class Database {
     private static volatile Database instance;
 
@@ -90,13 +90,13 @@ public class Database {
         return instance;
     }
 }
-</syntaxhighlight>
+```
 
-<code>volatile</code> permet de rendre directement visibles les modifications faites à la variable associée. Si on l'oublie, on risque d'appeler un objet partiellement construit (très dangereux).
+`volatile` permet de rendre directement visibles les modifications faites à la variable associée. Si on l'oublie, on risque d'appeler un objet partiellement construit (très dangereux).
 
-=== Le pattern Bill Pugh ===
+### Le pattern Bill Pugh
 
-<syntaxhighlight lang="java">
+```java
 public class Database {
     private Database() { }
 
@@ -108,15 +108,15 @@ public class Database {
         return Holder.INSTANCE;
     }
 }
-</syntaxhighlight>
+```
 
-Le <code>Holder</code> n'est chargé que par <code>getInstance()</code>, la première fois que celui-ci est appelé : il est donc chargé une fois (chargement paresseux) et reste synchronisé de fait, puisqu'il demeure en mémoire.
+Le `Holder` n'est chargé que par `getInstance()`, la première fois que celui-ci est appelé : il est donc chargé une fois (chargement paresseux) et reste synchronisé de fait, puisqu'il demeure en mémoire.
 
 Ceci est l'implémentation recommandée.
 
-=== Le Singleton par Enum ===
+### Le Singleton par Enum
 
-<syntaxhighlight lang="java">
+```java
 public enum Database {
     INSTANCE;
 
@@ -127,42 +127,35 @@ public enum Database {
 
 // Utilisation :
 Database.INSTANCE.faireQuelqueChose();
-</syntaxhighlight>
+```
 
 Cette approche est aussi recommandée, pour des failles que le pattern Bill Pugh n'évite pas :
 
-'''Sérialisation''' : désérialiser un Singleton « classique » peut créer une seconde instance si <code>readResolve()</code> n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
+**Sérialisation** : désérialiser un Singleton « classique » peut créer une seconde instance si `readResolve()` n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
 
-'''Réflexion''' : l'API <code>java.lang.reflect</code> permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
+**Réflexion** : l'API `java.lang.reflect` permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
 
 Le seul problème de cette implémentation est la nature de l'enum (pas d'extension possible).
 
-== Protection contre la sérialisation et la réflexion ==
+## Protection contre la sérialisation et la réflexion
 
-* '''Sérialisation''' : désérialiser un Singleton « classique » peut créer une seconde instance si <code>readResolve()</code> n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
-* '''Réflexion''' : l'API <code>java.lang.reflect</code> permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
+- **Sérialisation** : désérialiser un Singleton « classique » peut créer une seconde instance si `readResolve()` n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
+- **Réflexion** : l'API `java.lang.reflect` permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
 
-----
+---
 
+### Avantages et inconvénients du Singleton par enum
 
-=== Avantages et inconvénients du Singleton par enum ===
+| Avantages | Inconvénients |
+| --- | --- |
+| Thread-safe par construction, sans synchronisation à écrire soi-même (chargement de classe atomique garanti par la JVM) | Ne peut pas hériter d'une autre classe (une enum étend implicitement `java.lang.Enum`), seulement implémenter des interfaces |
+| Protégé nativement contre la réflexion : la JVM interdit d'instancier une seconde fois une constante d'enum | Usage sémantiquement détourné : une enum est conçue pour représenter un ensemble fixe de constantes, pas pour implémenter un patron créationnel |
+| Protégé nativement contre la désérialisation en double, sans `readResolve()` à écrire | Peut surprendre à la lecture du code si l'équipe n'est pas familière avec cette convention |
+| Code concis, peu de risque d'erreur d'implémentation | Reste, comme tout Singleton, difficile à substituer par un double de test (mock) dans les tests unitaires |
+| Chargement paresseux : l'instance n'est créée qu'au premier accès réel à l'enum | Peu adapté si le Singleton doit un jour devenir configurable ou multi-instance (changement d'architecture plus coûteux) |
 
-{| class="wikitable"
-! Avantages !! Inconvénients
-|-
-| Thread-safe par construction, sans synchronisation à écrire soi-même (chargement de classe atomique garanti par la JVM) || Ne peut pas hériter d'une autre classe (une enum étend implicitement <code>java.lang.Enum</code>), seulement implémenter des interfaces
-|-
-| Protégé nativement contre la réflexion : la JVM interdit d'instancier une seconde fois une constante d'enum || Usage sémantiquement détourné : une enum est conçue pour représenter un ensemble fixe de constantes, pas pour implémenter un patron créationnel
-|-
-| Protégé nativement contre la désérialisation en double, sans <code>readResolve()</code> à écrire || Peut surprendre à la lecture du code si l'équipe n'est pas familière avec cette convention
-|-
-| Code concis, peu de risque d'erreur d'implémentation || Reste, comme tout Singleton, difficile à substituer par un double de test (mock) dans les tests unitaires
-|-
-| Chargement paresseux : l'instance n'est créée qu'au premier accès réel à l'enum || Peu adapté si le Singleton doit un jour devenir configurable ou multi-instance (changement d'architecture plus coûteux)
-|}
+### Regard critique
 
-=== Regard critique ===
-
-Le Singleton par enum est largement considéré, comme l'implémentation la plus sûre techniquement : il règle d'un coup les deux failles (sérialisation, réflexion) que même le pattern Bill Pugh (holder statique) ne couvre pas, sans code supplémentaire à maintenir.
+Le Singleton par enum est largement considéré comme l'implémentation la plus sûre techniquement : il règle d'un coup les deux failles (sérialisation, réflexion) que même le pattern Bill Pugh (holder statique) ne couvre pas, sans code supplémentaire à maintenir.
 
 Techniquement robuste, l'enum ne corrige pas les défauts de fond du Singleton (état global, couplage fort, tests difficiles), et son usage détourne la sémantique native de l'enum.
