@@ -1,0 +1,70 @@
+[[Accueil|← Retour à l'accueil]]
+
+= Pattern Singleton =
+
+== Présentation générale ==
+
+* '''Nom''' : Singleton
+* '''Famille''' : Création (construction)
+* '''Intention''' : ''[TODO : Résumer en 1 ou 2 phrases l'objectif principal du pattern Singleton.]''
+
+== Problème résolu et cas d'utilisation ==
+
+=== Quel problème résout-il ? ===
+''[TODO : Expliquer dans quelle situation on a besoin d'empêcher plusieurs instanciations d'une classe et d'offrir un point d'accès global.]''
+
+=== Exemples d'utilisation concrets ===
+* ''[TODO : Exemple 1 — ex. gestionnaire de configuration]''
+* ''[TODO : Exemple 2 — ex. logger / journal d'événements]''
+* ''[TODO : Exemple 3 — ex. gestionnaire de connexion à une base de données]''
+
+== Structure et diagramme UML ==
+
+<!-- TODO : Importer votre image UML sur le wiki puis décommenter la ligne ci-dessous -->
+<!-- [[Fichier:UML_Singleton.png|center|thumb|Diagramme de classes UML du pattern Singleton]] -->
+
+''[TODO : Insérer ici le diagramme de classes UML (constructeur privé, attribut statique privé instance, méthode statique publique getInstance()).]''
+
+=== Explication des éléments clés ===
+# '''Constructeur privé''' (<code>private Singleton()</code>) : ''[TODO : Pourquoi ?]''
+# '''Attribut statique privé''' (<code>private static Singleton instance</code>) : ''[TODO : Pourquoi ?]''
+# '''Méthode statique publique''' (<code>public static Singleton getInstance()</code>) : ''[TODO : Pourquoi ?]''
+
+== Implémentation en Java ==
+
+=== Classe Singleton (initialisation paresseuse / lazy) ===
+
+<syntaxhighlight lang="java">
+// TODO : Coller ici votre implémentation finale de Singleton.java commentée
+</syntaxhighlight>
+
+=== Exemple d'utilisation ===
+
+<syntaxhighlight lang="java">
+// TODO : Coller ici votre MainSingleton.java montrant que s1 == s2
+</syntaxhighlight>
+
+=== Variantes et multithreading ===
+''[TODO : Expliquer brièvement le problème en environnement multithread et citer les solutions : initialisation anticipée (eager), synchronisation (synchronized / double-checked locking) ou utilisation d'un enum en Java.]''
+
+== Avantages, inconvénients et limites ==
+
+{| class="wikitable"
+! Avantages !! Inconvénients / Pièges
+|-
+|
+* ''[TODO : Ex. contrôle strict de l'instance unique]''
+* ''[TODO : Ex. point d'accès global / économie de ressources]''
+||
+* ''[TODO : Ex. couplage fort et état global caché]''
+* ''[TODO : Ex. difficile à tester unitairement, gestion du multithreading]''
+|}
+
+== Sources ==
+
+''[TODO : Ajouter vos références avec des balises <nowiki><ref>...</ref></nowiki> dans le texte et compléter la page [[Sources]].]''
+
+<references />
+
+[[Catégorie:Design Patterns]]
+[[Catégorie:Patrons de création]]

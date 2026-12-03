@@ -1,0 +1,74 @@
+[[Accueil|← Retour à l'accueil]]
+
+= Pattern Visiteur (Visitor) =
+
+== Présentation générale ==
+
+* '''Nom''' : Visiteur (''Visitor'')
+* '''Famille''' : Comportement
+* '''Intention''' : ''[TODO : Résumer en 1 ou 2 phrases l'objectif principal du pattern Visiteur.]''
+
+== Problème résolu et cas d'utilisation ==
+
+=== Quel problème résout-il ? ===
+''[TODO : Expliquer pourquoi on souhaite séparer les opérations/algorithmes de la structure d'objets (ex. ajouter de nouvelles opérations sans modifier les classes existantes).]''
+
+=== Exemples d'utilisation concrets ===
+* ''[TODO : Exemple 1 — ex. export de formes géométriques (XML, JSON, SVG) ou calcul d'aire]''
+* ''[TODO : Exemple 2 — ex. parcours d'un arbre syntaxique (AST) dans un compilateur]''
+* ''[TODO : Exemple 3 — ex. calcul de taxes ou de remises sur différents types de produits]''
+
+== Structure, double dispatch et diagramme UML ==
+
+<!-- TODO : Importer votre image UML sur le wiki puis décommenter la ligne ci-dessous -->
+<!-- [[Fichier:UML_Visiteur.png|center|thumb|Diagramme de classes UML du pattern Visiteur]] -->
+
+''[TODO : Expliquer le mécanisme de '''double dispatch''' (<code>element.accept(visiteur)</code> appelle <code>visiteur.visit(this)</code>) et insérer le diagramme de classes UML.]''
+
+=== Rôles des participants ===
+* '''<code>Element</code>''' (interface) : ''[TODO]''
+* '''<code>Cercle</code> / <code>Rectangle</code>''' (éléments concrets) : ''[TODO]''
+* '''<code>Visiteur</code>''' (interface) : ''[TODO]''
+* '''<code>CalculAireVisiteur</code>''' (visiteur concret) : ''[TODO]''
+
+== Implémentation en Java ==
+
+=== Interfaces <code>Element</code> et <code>Visiteur</code> ===
+
+<syntaxhighlight lang="java">
+// TODO : Coller ici votre implémentation finale de Element.java et Visiteur.java
+</syntaxhighlight>
+
+=== Éléments concrets (<code>Cercle</code>, <code>Rectangle</code>) ===
+
+<syntaxhighlight lang="java">
+// TODO : Coller ici vos classes concrètes implémentant Element
+</syntaxhighlight>
+
+=== Visiteur concret et exemple d'utilisation ===
+
+<syntaxhighlight lang="java">
+// TODO : Coller ici CalculAireVisiteur.java (et un éventuel 2e visiteur) + MainVisiteur.java
+</syntaxhighlight>
+
+== Avantages, inconvénients et limites ==
+
+{| class="wikitable"
+! Avantages !! Inconvénients / Pièges
+|-
+|
+* ''[TODO : Ex. principe Ouvert/Fermé : ajout facile d'une nouvelle opération]''
+* ''[TODO : Ex. regroupement des opérations liées dans une même classe]''
+||
+* ''[TODO : Ex. ajout difficile d'un nouveau type d'élément concret]''
+* ''[TODO : Ex. peut obliger à exposer des attributs internes (encapsulation)]''
+|}
+
+== Sources ==
+
+''[TODO : Ajouter vos références avec des balises <nowiki><ref>...</ref></nowiki> dans le texte et compléter la page [[Sources]].]''
+
+<references />
+
+[[Catégorie:Design Patterns]]
+[[Catégorie:Patrons de comportement]]
