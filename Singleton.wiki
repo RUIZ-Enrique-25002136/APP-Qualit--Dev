@@ -163,6 +163,6 @@ Le seul problème de cette implémentation est la nature de l'enum (pas d'extens
 
 === Regard critique ===
 
-Le Singleton par enum est largement considéré, depuis sa recommandation par Joshua Bloch dans ''Effective Java'', comme l'implémentation la plus sûre techniquement : il règle d'un coup les deux failles (sérialisation, réflexion) que même le pattern Bill Pugh (holder statique) ne couvre pas, sans code supplémentaire à maintenir.
+Le Singleton par enum est largement considéré, comme l'implémentation la plus sûre techniquement : il règle d'un coup les deux failles (sérialisation, réflexion) que même le pattern Bill Pugh (holder statique) ne couvre pas, sans code supplémentaire à maintenir.
 
-Cette solidité technique ne dispense cependant pas des critiques adressées au Singleton en général : état global partagé, couplage fort entre les classes clientes et l'instance, difficulté à isoler le code en test. Le choix de l'enum règle un problème de robustesse de l'implémentation, mais ne répond pas à la question de fond, à savoir si un Singleton est la bonne solution de conception pour le besoin considéré. Il reste aussi vu par certains comme un détournement sémantique du mécanisme d'enum, ce qui peut dérouter une personne qui découvre le code sans connaître cette convention.
+Techniquement robuste, l'enum ne corrige pas les défauts de fond du Singleton (état global, couplage fort, tests difficiles), et son usage détourne la sémantique native de l'enum.
