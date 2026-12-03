@@ -1,127 +1,161 @@
-Le Singleton est un patron de conception, garantissant une instance unique d'une classe dans toute l'application/code. Et il fournit une varaible globale de cette instance.
+Le **Singleton** est un patron de conception, garantissant une instance unique d'une classe dans toute l'application. Il fournit une variable globale de cette instance.
+
+## Structure de base
 
 Pour un exemple plus parlant de celui-ci, voici un programme Java l'implémentant :
 
-public class Database{
+```java
+public class Database {
     private static Database instance;
-    private Database() {...} 
-    //Constructeur privé pour ne pas pouvoir instancier plusieurs instances de la classe.
-    public static Database getInstance(){
-        if(instance == null){
+
+    private Database() { ... }
+    // Constructeur privé pour ne pas pouvoir instancier plusieurs instances de la classe.
+
+    public static Database getInstance() {
+        if (instance == null) {
             instance = new Database();
         }
         return instance;
     }
 }
+```
 
-Ceci est la structure de base du singleton en Java.
-Le problème de cette approche est si dans un thread, deux appels sont effectués simultanément deux objets sont crées (à cause de la vérification nulle) et qu'ils sont appelés au même moment.
+Ceci est la structure de base du Singleton en Java.
 
-On va voir les autres impléménetations, afin de pouvoir s'adapter au multi-threading, 
+### Problème du multi-threading
 
-D'autres implémentation possible : 
+Le problème de cette approche est que si, dans deux threads, deux appels sont effectués simultanément, deux objets sont créés (à cause de la vérification nulle non protégée) alors qu'ils sont appelés au même moment.
 
-- L'initialisation anticipée : 
+On va voir d'autres implémentations, afin de pouvoir s'adapter au multi-threading.
 
-public class Database(){
-    private static final Configuration instance = new Database ();
-    private class Database (){
-    ...
-    }
-    public static Database getInstance(){
+## Autres implémentations possibles
+
+### Initialisation anticipée
+
+```java
+public class Database {
+    private static final Database instance = new Database();
+
+    private Database() { ... }
+
+    public static Database getInstance() {
         return instance;
     }
 }
+```
 
-Les deux avantages du codes sont la simplicité de celui-ci et qu'il est thread-safe (marche pour les threads), cependant lors de l'instantation de la classe celle-ci créée une instance même si elle n'est pas utilisé, peut être lourd si la création de l'objet demande de la lecture, une connexion...
+Les deux avantages de ce code sont sa simplicité et le fait qu'il est thread-safe (il fonctionne avec les threads). Cependant, lors du chargement de la classe, celle-ci crée une instance même si elle n'est pas utilisée, ce qui peut être lourd si la création de l'objet demande de la lecture, une connexion, etc.
 
-- L'initialisation paresseuse
+### Initialisation paresseuse
 
-C'est la structure que l'on a pu voir en définition du Singleton.
+C'est la structure que l'on a pu voir dans la définition du Singleton.
 
-- Méthode synchronisé
+### Méthode synchronisée
 
-public class Database(){
+```java
+public class Database {
     private static Database instance;
-    private Database();
-    public static synchronized Database getInstance(){
-     if (instance == null){
-     instance = new Database();
-     }
-     return instance;
+
+    private Database() { ... }
+
+    public static synchronized Database getInstance() {
+        if (instance == null) {
+            instance = new Database();
+        }
+        return instance;
     }
 }
+```
 
-Déjà synchronised permet que si deux threads agissent en même temps celui-ci est mise à jour pour les deux.
-(on enlève le problème d'instantiation nulle et la mise à jour pour Database fait par exemple par le thread 1 est visible maintenant pour le 2).
+`synchronized` permet que, si deux threads agissent en même temps, celui-ci soit mis à jour pour les deux (on élimine le problème d'instanciation nulle, et la mise à jour de `Database` faite par exemple par le thread 1 est désormais visible pour le thread 2).
 
-Donc Thread-safe mais très coûteux, on recharge l'instance à chaque mise à jour et pour chaque thread.
+Donc thread-safe, mais très coûteux : on recharge l'instance à chaque appel, pour chaque thread.
 
+### Double-checked locking
 
--Doubled-checked locking
+```java
+public class Database {
+    private static volatile Database instance;
 
-public class Configuration {
-    private static volatile Configuration instance;
-
-    private Database(){}
+    private Database() { ... }
 
     public static Database getInstance() {
         if (instance == null) {
             synchronized (Database.class) {
                 if (instance == null) {
-                    instance = new Configuration();
+                    instance = new Database();
                 }
             }
         }
         return instance;
     }
 }
+```
 
-Volatile permet de directement rendre visible les modifications à la variable associé.
-Si on l'oublie, on risuqe d'appler un objet paritellement construit (très dangereux).
+`volatile` permet de rendre directement visibles les modifications faites à la variable associée. Si on l'oublie, on risque d'appeler un objet partiellement construit (très dangereux).
 
-- Le pattern Bill Pugh
+### Le pattern Bill Pugh
 
-  public class Database {
+```java
+public class Database {
     private Database() { }
 
     private static class Holder {
         private static final Database INSTANCE = new Database();
     }
 
-
     public static Database getInstance() {
         return Holder.INSTANCE;
     }
 }
+```
 
-Le holder n'est chargé que par getInstance la première que celui-ci est appelé, il est donc chargé une fois (chargement paresseux) et se synchronise directement car il reste en mémoire.
+Le `Holder` n'est chargé que par `getInstance()`, la première fois que celui-ci est appelé : il est donc chargé une fois (chargement paresseux) et reste synchronisé de fait, puisqu'il demeure en mémoire.
 
-Ceci est l'implémenetation recommandé.
+Ceci est l'implémentation recommandée.
 
-- Le singleton Enum
+### Le Singleton par Enum
 
-  public enum Database {
+```java
+public enum Database {
     INSTANCE;
 
-    public void Database() {
+    public void faireQuelqueChose() {
         // ...
     }
 }
 
 // Utilisation :
 Database.INSTANCE.faireQuelqueChose();
+```
 
-Cette approche est aussi recomandée pour des failles que le pattern Bill Pugh n'évtie pas : 
+Cette approche est aussi recommandée, pour des failles que le pattern Bill Pugh n'évite pas :
 
-Sérialisation : 
+**Sérialisation** : désérialiser un Singleton « classique » peut créer une seconde instance si `readResolve()` n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
 
-désérialiser un Singleton « classique » peut créer une seconde instance si readResolve() n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
+**Réflexion** : l'API `java.lang.reflect` permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
 
-Réflexion : 
+Le seul problème de cette implémentation est la nature de l'enum (pas d'extension possible).
 
-l'API java.lang.reflect permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
+## Protection contre la sérialisation et la réflexion
 
-Le seul problème de cette implémetation est la nature du enum (pas d'extension possible).
+- **Sérialisation** : désérialiser un Singleton « classique » peut créer une seconde instance si `readResolve()` n'est pas implémenté correctement. Les enums gèrent cela nativement et correctement.
+- **Réflexion** : l'API `java.lang.reflect` permet normalement de forcer l'appel d'un constructeur privé pour créer une seconde instance. La JVM interdit explicitement cette manipulation pour les enums.
 
-Avantages et incovénients : 
+---
+
+### Avantages et inconvénients du Singleton par enum
+
+| Avantages | Inconvénients |
+| --- | --- |
+| Thread-safe par construction, sans synchronisation à écrire soi-même (chargement de classe atomique garanti par la JVM) | Ne peut pas hériter d'une autre classe (une enum étend implicitement `java.lang.Enum`), seulement implémenter des interfaces |
+| Protégé nativement contre la réflexion : la JVM interdit d'instancier une seconde fois une constante d'enum | Usage sémantiquement détourné : une enum est conçue pour représenter un ensemble fixe de constantes, pas pour implémenter un patron créationnel |
+| Protégé nativement contre la désérialisation en double, sans `readResolve()` à écrire | Peut surprendre à la lecture du code si l'équipe n'est pas familière avec cette convention |
+| Code concis, peu de risque d'erreur d'implémentation | Reste, comme tout Singleton, difficile à substituer par un double de test (mock) dans les tests unitaires |
+| Chargement paresseux : l'instance n'est créée qu'au premier accès réel à l'enum | Peu adapté si le Singleton doit un jour devenir configurable ou multi-instance (changement d'architecture plus coûteux) |
+
+### Regard critique
+
+Le Singleton par enum est largement considéré comme l'implémentation la plus sûre techniquement : il règle d'un coup les deux failles (sérialisation, réflexion) que même le pattern Bill Pugh (holder statique) ne couvre pas, sans code supplémentaire à maintenir.
+
+Techniquement robuste, l'enum ne corrige pas les défauts de fond du Singleton (état global, couplage fort, tests difficiles), et son usage détourne la sémantique native de l'enum.
