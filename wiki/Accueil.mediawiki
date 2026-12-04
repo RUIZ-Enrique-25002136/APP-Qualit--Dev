@@ -1,39 +1,28 @@
 = TD5 — Exposé sur les modèles de conception (Design Patterns) =
 
 '''Module''' : Qualité de développement (R3.04) — APP<br />
-'''Groupe''' : ''[TODO : noms/prénoms des 6 membres]''<br />
 '''Modèles attribués''' : '''Singleton''' (Création) et '''Visiteur''' (Comportement)
+
+== Membres du groupe ==
+
+* BEGHIN Timothée
+* DUMONT Vladislav
+* RUIZ Enrique
+* BANTI Hugo
+* ROSSINES Leny
 
 == Introduction aux modèles de conception ==
 
-''[TODO : Présenter brièvement ce qu’est un modèle de conception (design pattern), à quoi il sert, et résumer les 3 grandes familles.]''
+Un '''modèle de conception''' (''design pattern'') est une solution réutilisable à un problème récurrent d'architecture logicielle en programmation orientée objet. On distingue trois grandes familles :
 
-* '''Création (construction)''' : ''[TODO : Résumer en 1 phrase]''
-* '''Structure''' : ''[TODO : Résumer en 1 phrase]''
-* '''Comportement''' : ''[TODO : Résumer en 1 phrase]''
+* '''Création (construction)''' : définissent la manière d'instancier et de configurer les classes et les objets.
+* '''Structure''' : définissent l'organisation des classes dans une structure plus large en séparant l'interface de l'implémentation.
+* '''Comportement''' : définissent la manière dont les objets collaborent et répartissent les responsabilités entre eux.
 
 == Sommaire du Wiki ==
 
 # [[Singleton|Patron de conception Singleton (Création)]]
 # [[Visiteur|Patron de conception Visiteur (Comportement)]]
 # [[Sources|Sources et bibliographie]]
-
-== Organisation du groupe ==
-
-{| class="wikitable"
-! Membre !! Rôle APP !! Partie assignée
-|-
-| ''[Prénom Nom 1]'' || Animateur || Singleton — Théorie, cas d’usage, avantages/inconvénients
-|-
-| ''[Prénom Nom 2]'' || Gestionnaire du temps || Singleton — Diagramme UML et implémentation Java
-|-
-| ''[Prénom Nom 3]'' || Scribe || Visiteur — Théorie, double dispatch, avantages/inconvénients
-|-
-| ''[Prénom Nom 4]'' || Secrétaire || Visiteur — Diagramme UML et implémentation Java
-|-
-| ''[Prénom Nom 5]'' || Membre || Accueil, mise en page et harmonisation du wiki
-|-
-| ''[Prénom Nom 6]'' || Membre || Relecture croisée, tests Java, vérification des sources
-|}
 
 [[Catégorie:Design Patterns]]
