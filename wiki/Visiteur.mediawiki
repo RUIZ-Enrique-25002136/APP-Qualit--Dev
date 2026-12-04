@@ -25,7 +25,7 @@ Deux approches sont possibles :
 
 === Exemple en Java ===
 
-<syntaxhighlight lang="java">
+<pre>
 interface Visiteur {
     void visiter(Cercle c);
     void visiter(Rectangle r);
@@ -63,7 +63,7 @@ class VisiteurAire implements Visiteur {
     @Override
     public void visiter(Rectangle r) { total += r.largeur * r.hauteur; }
 }
-</syntaxhighlight>
+</pre>
 
 Pour une nouvelle opération (périmètre, export JSON…), il suffit d'écrire un nouveau visiteur sans toucher à <code>Cercle</code> ni <code>Rectangle</code>.
 
