@@ -21,6 +21,8 @@ Un '''modèle de conception''' (''design pattern'') est une solution réutilisab
 
 == Sommaire du Wiki ==
 
-# [[Patron de conception Singleton (Création)|Singleton]]
-# [[Patron de conception Visiteur (Comportement)|Visiteur]]
-# [[Sources et bibliographie|Sources]]
+# [[Singleton|Patron de conception Singleton (Création)]]
+# [[Visiteur|Patron de conception Visiteur (Comportement)]]
+# [[Sources|Sources et bibliographie]]
+
+[[Catégorie:Design Patterns]]
