@@ -1,72 +1,92 @@
 [[Accueil|← Retour à l'accueil]]
 
-= Pattern Visiteur (Visitor) =
+= Patron de conception Visiteur =
 
-== Présentation générale ==
+Le '''Visiteur''' (''Visitor'') est un patron de conception comportemental qui permet de '''séparer les algorithmes des objets''' sur lesquels ils opèrent.
 
-* '''Nom''' : Visiteur (''Visitor'')
-* '''Famille''' : Comportement
-* '''Intention''' : ''[TODO : Résumer en 1 ou 2 phrases l'objectif principal du pattern Visiteur.]''
+== Principe ==
 
-== Problème résolu et cas d'utilisation ==
+Au lieu d'ajouter une méthode dans chaque classe pour chaque nouvelle opération, on place l'opération dans une classe distincte, le ''visiteur''. Les objets visités se contentent d'« accepter » le visiteur et de lui déléguer le travail.
 
-=== Quel problème résout-il ? ===
-''[TODO : Expliquer pourquoi on souhaite séparer les opérations/algorithmes de la structure d'objets (ex. ajouter de nouvelles opérations sans modifier les classes existantes).]''
+Cette séparation repose sur le '''double dispatch''' : la méthode exécutée dépend à la fois du type du visiteur et du type de l'objet visité.
 
-=== Exemples d'utilisation concrets ===
-* ''[TODO : Exemple 1 — ex. export de formes géométriques (XML, JSON, SVG) ou calcul d'aire]''
-* ''[TODO : Exemple 2 — ex. parcours d'un arbre syntaxique (AST) dans un compilateur]''
-* ''[TODO : Exemple 3 — ex. calcul de taxes ou de remises sur différents types de produits]''
+== Intérêt ==
 
-== Structure, double dispatch et diagramme UML ==
+* Ajouter une opération sur un objet '''sans modifier sa classe''' (hors la méthode <code>accept</code>, ajoutée une seule fois).
+* Utile quand la classe est déjà en production, sensible, ou difficile à modifier (code legacy, bibliothèque tierce).
+* Regroupe en un seul endroit une opération qui s'applique à plusieurs types d'objets (export, affichage, calcul, validation).
+* Respecte le principe ouvert/fermé : on étend par de nouveaux visiteurs plutôt qu'en modifiant l'existant.
 
-<!-- TODO : Importer votre image UML sur le wiki puis décommenter la ligne ci-dessous -->
-<!-- [[Fichier:UML_Visiteur.png|center|thumb|Diagramme de classes UML du pattern Visiteur]] -->
+== Implémentation ==
 
-''[TODO : Expliquer le mécanisme de '''double dispatch''' (<code>element.accept(visiteur)</code> appelle <code>visiteur.visit(this)</code>) et insérer le diagramme de classes UML.]''
+Deux approches sont possibles :
+* utiliser une '''interface''' avec une méthode par type d'élément ;
+* passer directement une '''classe en argument''' avec une surcharge de méthode.
 
-=== Rôles des participants ===
-* '''<code>Element</code>''' (interface) : ''[TODO]''
-* '''<code>Cercle</code> / <code>Rectangle</code>''' (éléments concrets) : ''[TODO]''
-* '''<code>Visiteur</code>''' (interface) : ''[TODO]''
-* '''<code>CalculAireVisiteur</code>''' (visiteur concret) : ''[TODO]''
-
-== Implémentation en Java ==
-
-=== Interfaces <code>Element</code> et <code>Visiteur</code> ===
+=== Exemple en Java ===
 
 <syntaxhighlight lang="java">
-// TODO : Coller ici votre implémentation finale de Element.java et Visiteur.java
+interface Visiteur {
+    void visiter(Cercle c);
+    void visiter(Rectangle r);
+}
+
+interface Forme {
+    void accepter(Visiteur v);
+}
+
+class Cercle implements Forme {
+    final double rayon;
+    Cercle(double rayon) { this.rayon = rayon; }
+
+    @Override
+    public void accepter(Visiteur v) { v.visiter(this); }
+}
+
+class Rectangle implements Forme {
+    final double largeur, hauteur;
+    Rectangle(double largeur, double hauteur) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+    }
+
+    @Override
+    public void accepter(Visiteur v) { v.visiter(this); }
+}
+
+class VisiteurAire implements Visiteur {
+    double total = 0;
+
+    @Override
+    public void visiter(Cercle c) { total += Math.PI * c.rayon * c.rayon; }
+
+    @Override
+    public void visiter(Rectangle r) { total += r.largeur * r.hauteur; }
+}
 </syntaxhighlight>
 
-=== Éléments concrets (<code>Cercle</code>, <code>Rectangle</code>) ===
+Pour une nouvelle opération (périmètre, export JSON…), il suffit d'écrire un nouveau visiteur sans toucher à <code>Cercle</code> ni <code>Rectangle</code>.
 
-<syntaxhighlight lang="java">
-// TODO : Coller ici vos classes concrètes implémentant Element
-</syntaxhighlight>
-
-=== Visiteur concret et exemple d'utilisation ===
-
-<syntaxhighlight lang="java">
-// TODO : Coller ici CalculAireVisiteur.java (et un éventuel 2e visiteur) + MainVisiteur.java
-</syntaxhighlight>
-
-== Avantages, inconvénients et limites ==
+== Avantages et inconvénients ==
 
 {| class="wikitable"
-! Avantages !! Inconvénients / Pièges
+! Avantages !! Inconvénients
 |-
-|
-* ''[TODO : Ex. principe Ouvert/Fermé : ajout facile d'une nouvelle opération]''
-* ''[TODO : Ex. regroupement des opérations liées dans une même classe]''
-||
-* ''[TODO : Ex. ajout difficile d'un nouveau type d'élément concret]''
-* ''[TODO : Ex. peut obliger à exposer des attributs internes (encapsulation)]''
+| Nouvelles opérations faciles à ajouter || Ajouter un nouveau type d'élément oblige à modifier tous les visiteurs
+|-
+| Code d'une opération regroupé en un seul endroit || Les éléments doivent exposer assez d'état pour être visités (encapsulation affaiblie)
+|-
+| Les classes visitées restent simples || Nécessite que les éléments prévoient la méthode <code>accepter</code>
 |}
+
+== Cas d'usage courants ==
+
+* Export d'une structure d'objets vers différents formats (XML, JSON, PDF)
+* Parcours de systèmes de fichiers
 
 == Sources ==
 
-''[TODO : Ajouter vos références avec des balises <nowiki><ref>...</ref></nowiki> dans le texte et compléter la page [[Sources]].]''
+Voir la page [[Sources|Sources et bibliographie]].
 
 <references />
 

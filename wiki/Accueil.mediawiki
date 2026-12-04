@@ -6,7 +6,7 @@
 
 == Introduction aux modèles de conception ==
 
-''[TODO — Pers. 5 : Présenter brièvement ce qu’est un modèle de conception (design pattern), à quoi il sert, et résumer les 3 grandes familles.]''
+''[TODO : Présenter brièvement ce qu’est un modèle de conception (design pattern), à quoi il sert, et résumer les 3 grandes familles.]''
 
 * '''Création (construction)''' : ''[TODO : Résumer en 1 phrase]''
 * '''Structure''' : ''[TODO : Résumer en 1 phrase]''
@@ -14,8 +14,8 @@
 
 == Sommaire du Wiki ==
 
-# [[Singleton|Pattern Singleton (Création)]]
-# [[Visiteur|Pattern Visiteur (Comportement)]]
+# [[Singleton|Patron de conception Singleton (Création)]]
+# [[Visiteur|Patron de conception Visiteur (Comportement)]]
 # [[Sources|Sources et bibliographie]]
 
 == Organisation du groupe ==
