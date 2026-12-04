@@ -1,4 +1,4 @@
-[[Accueil|← Retour à l'accueil]]
+[[← Retour à l'accueil|Home]]
 
 = Patron de conception Visiteur =
 
@@ -21,11 +21,11 @@ Cette séparation repose sur le '''double dispatch''' : la méthode exécutée d
 
 Deux approches sont possibles :
 * utiliser une '''interface''' avec une méthode par type d'élément ;
-* passer directement une '''classe en argument''' avec une surcharge de méthode.
+* passer directement une '''classe en argument''' avec une surcharge de methode
 
 === Exemple en Java ===
 
-<syntaxhighlight lang="java">
+<pre>
 interface Visiteur {
     void visiter(Cercle c);
     void visiter(Rectangle r);
@@ -63,7 +63,7 @@ class VisiteurAire implements Visiteur {
     @Override
     public void visiter(Rectangle r) { total += r.largeur * r.hauteur; }
 }
-</syntaxhighlight>
+</pre>
 
 Pour une nouvelle opération (périmètre, export JSON…), il suffit d'écrire un nouveau visiteur sans toucher à <code>Cercle</code> ni <code>Rectangle</code>.
 
@@ -86,9 +86,4 @@ Pour une nouvelle opération (périmètre, export JSON…), il suffit d'écrire 
 
 == Sources ==
 
-Voir la page [[Sources|Sources et bibliographie]].
-
-<references />
-
-[[Catégorie:Design Patterns]]
-[[Catégorie:Patrons de comportement]]
+Voir la page [[Sources et bibliographie|Sources]].

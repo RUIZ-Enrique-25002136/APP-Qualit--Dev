@@ -5,12 +5,23 @@
 
 ---
 
+## Lire le Wiki
+
+👉 **Accès direct au Wiki GitHub** : https://github.com/RUIZ-Enrique-25002136/APP-Qualit--Dev/wiki
+
+- [Accueil](https://github.com/RUIZ-Enrique-25002136/APP-Qualit--Dev/wiki)
+- [Patron de conception Singleton](https://github.com/RUIZ-Enrique-25002136/APP-Qualit--Dev/wiki/Singleton)
+- [Patron de conception Visiteur](https://github.com/RUIZ-Enrique-25002136/APP-Qualit--Dev/wiki/Visiteur)
+- [Sources et bibliographie](https://github.com/RUIZ-Enrique-25002136/APP-Qualit--Dev/wiki/Sources)
+
+---
+
 ## Arborescence du dépôt
 
 ```text
 APP-Qualit--Dev/
 ├── README.md                 # Guide du dépôt GitHub
-├── wiki/                     # Pages du wiki au format Wikitexte (MediaWiki)
+├── wiki/                     # Copie des pages du wiki au format Wikitexte (MediaWiki)
 │   ├── Accueil.mediawiki
 │   ├── Singleton.mediawiki
 │   ├── Visiteur.mediawiki
@@ -35,10 +46,3 @@ java -cp out singleton.MainSingleton
 javac -d out src/visiteur/*.java
 java -cp out visiteur.MainVisiteur
 ```
-
----
-
-## Utiliser les fichiers Wikitexte
-
-Les fichiers du dossier `wiki/` utilisent la syntaxe **Wikitexte (MediaWiki)** (`== Titre ==`, `'''gras'''`, `[[Lien]]`, `<syntaxhighlight lang="java">`, `{| class="wikitable"`).  
-Vous pouvez les éditer ici à plusieurs via Git, puis copier/coller leur contenu dans votre wiki (ou les pousser dans le dépôt GitHub Wiki en format **MediaWiki**).

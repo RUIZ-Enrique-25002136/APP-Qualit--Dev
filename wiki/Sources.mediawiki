@@ -1,20 +1,12 @@
-[[Accueil|← Retour à l'accueil]]
+[[← Retour à l'accueil|Home]]
 
 = Sources et bibliographie =
-
-''Rappel TD5 : Toutes les informations, schémas et exemples utilisés dans le wiki doivent citer leurs sources et être reformulés (pas de copier-coller).''
 
 == Ouvrages de référence ==
 
 * Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (''Gang of Four''). ''Design Patterns — Catalogue des modèles de conception réutilisables''.
 * Freeman, E., & Freeman, E. ''Design Patterns, tête la première'' (''Head First Design Patterns'').
 
-== Ressources en ligne ==
-
-* ''[TODO : Ajouter vos liens au format [https://exemple.org Titre de la page] (consulté le JJ/MM/AAAA)]''
-
 == Supports de cours ==
 
 * Mickaël Martin Nevot — ''Qualité de développement (R3.04)'' : TD5 ''Exposé sur les modèles de conception''.
-
-[[Catégorie:Design Patterns]]
