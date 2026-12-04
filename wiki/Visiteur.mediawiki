@@ -25,7 +25,7 @@ Deux approches sont possibles :
 
 === Exemple en Java ===
 
-<pre>
+<pre lang="java">
 interface Visiteur {
     void visiter(Cercle c);
     void visiter(Rectangle r);
